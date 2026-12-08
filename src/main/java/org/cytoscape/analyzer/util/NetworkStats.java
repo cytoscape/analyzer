@@ -148,7 +148,7 @@ public class NetworkStats {
 			"", "ncc", "mnp", "nsl", "", "time"	};
 
 
-	String inQuotes(String s)	{ return '"' + s + '"'; }
+	String inQuotes(String s)	{ return '"' + JSONUtils.escape(s) + '"'; }
 	
 	boolean formatted = false;
 	public String jsonOutput(){		return jsonOutput(params);	}
