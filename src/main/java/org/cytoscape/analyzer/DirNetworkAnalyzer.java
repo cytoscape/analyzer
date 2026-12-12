@@ -739,7 +739,9 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 		int[] Dedge = new int[edges.length];	// Edges to descendants
 		int[] Dcount = new int[numNodes];
 		
-		int[] sigma = new int[numNodes];	// Sigma in Brandes paper, W in Newman
+		// Sigma in Brandes paper, W in Newman: the number of shortest paths, which overflows an int
+		// in networks with many paths of the same length (CYTOSCAPE-13106)
+		double[] sigma = new double[numNodes];
 		sigma[source] = 1;
 		
 		int[] d = new int[numNodes];		// Distance from source, with source having d = 0
@@ -760,7 +762,7 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 			int numInEdges = inLastEdge - inFirstEdge;
 			lastEdge -= numInEdges;
 			int dnodeplus = d[node] + 1;
-			int sigmanode = sigma[node];
+			double sigmanode = sigma[node];
 			
 			for (int ei = firstEdge; ei < lastEdge; ei++)	// For each neighbor of node
 			{
@@ -792,7 +794,7 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 			int w = Q[--Qhigh];				// Pop from stack
 			int firstP = edgeOffsets[w];	// First predecessor number
 			int lastP = firstP + Pcount[w];	// Last predecessor number
-			double sigmaw = 1.0 / (double)sigma[w], deltaw = delta[w];	// Precalc for later
+			double sigmaw = 1.0 / sigma[w], deltaw = delta[w];	// Precalc for later
 			long stressw = stressDependency[w];
 			
 			double Dbetweenness = 0.0;		// Precalc 
@@ -805,7 +807,7 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 			for (int pi = firstP; pi < lastP; pi++)	// For each predecessor
 			{
 				int v = P[pi];	// v is predecessor
-				double sigmavw = (double)sigma[v] * sigmaw;	// Precalc
+				double sigmavw = sigma[v] * sigmaw;	// Precalc
 				delta[v] += sigmavw * (1 + deltaw);
 				stressDependency[v] += 1 + stressw;
 				
@@ -823,7 +825,7 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 			if (w != source)
 			{
 				returnNodeBetweenness[w] += deltaw;
-				returnStress[w] += sigma[w] * stressw;
+				returnStress[w] += (long) (sigma[w] * stressw);
 			}
 		}
 	}

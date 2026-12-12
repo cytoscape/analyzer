@@ -21,7 +21,7 @@
 	<artifactId>analyzer</artifactId>
 	<packaging>bundle</packaging>
 	<name>NetworkAnalyzer</name>
-	<version>4.6.0</version>
+	<version>4.6.1</version>
 
 	<scm>
 		<connection>scm:git:git://github.com/cytoscape/network-analyzer.git</connection>
