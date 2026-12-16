@@ -127,7 +127,6 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 		final int connectedComponentsCount = components.size();
 		final ConnectedComponentInfo largestComponent = analyzer.findLargestComponent();
 
-		if (NetworkAnalyzer.verbose) 	System.out.println(connectedComponentsCount + " components");
 		// Compute node and edge betweenness
 		for (ConnectedComponentInfo aCompInfo : components) {
 
@@ -237,7 +236,6 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 				node = nodesLeft.remove();
 				progress++;
 				if (node == null) continue;
-//	System.out.println("processing: " + node);
 				int nodeID = node2Int.get(node);
 				final List<CyEdge> inCyEdges = getInEdges(node);
 				final List<CyEdge> outCyEdges = getOutEdges(node);

@@ -62,7 +62,6 @@ public class AnalyzerManager implements SessionLoadedListener {
 	 *        <i>Indegree</i>/<i>Outdegree</i> the user picked for directed ones.
 	 */
 	public void makeDegreeHisto(String degreeColumn) {
-		if (NetworkAnalyzer.verbose) 	System.out.println("makeDegreeHisto: " + degreeColumn);
 		CommandExecutorTaskFactory commandTF = registrar.getService(CommandExecutorTaskFactory.class);
 		TaskManager<?,?> taskManager = registrar.getService(TaskManager.class);
 		Map<String, Object> args = new HashMap<>();
@@ -98,7 +97,6 @@ public class AnalyzerManager implements SessionLoadedListener {
 	 *        <i>Indegree</i>/<i>Outdegree</i> the user picked for directed ones.
 	 */
 	public void makeBetweenScatter(String degreeColumn) {
-		if (NetworkAnalyzer.verbose) 	System.out.println("makeBetweenScatter: " + degreeColumn);
 		CommandExecutorTaskFactory commandTF = registrar.getService(CommandExecutorTaskFactory.class);
 		TaskManager<?,?> taskManager = registrar.getService(TaskManager.class);
 		Map<String, Object> args = new HashMap<>();
@@ -133,7 +131,6 @@ public class AnalyzerManager implements SessionLoadedListener {
 
 
 	public void makeClosenessClusterScatter() {
-		if (NetworkAnalyzer.verbose) 	System.out.println("makeClosenessClusterScatter");
 		CommandExecutorTaskFactory commandTF = registrar.getService(CommandExecutorTaskFactory.class);
 		TaskManager<?,?> taskManager = registrar.getService(TaskManager.class);
 		Map<String, Object> args = new HashMap<>();

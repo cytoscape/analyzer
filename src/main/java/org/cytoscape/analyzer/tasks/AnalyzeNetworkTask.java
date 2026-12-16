@@ -115,7 +115,6 @@ public class AnalyzeNetworkTask extends AbstractTask implements TunableValidator
 		taskMonitor.setTitle("Analyzing Networks");
 
 		for (final CyNetwork network : nets) {
-//			System.out.println((network == null ? "null" : network.getSUID()));
 			taskMonitor.setStatusMessage("Analyzing Network: " + network.getRow(network).get(CyNetwork.NAME, String.class));
 
 			final Set<CyNode> selectedNodes = new HashSet<CyNode>();
@@ -127,7 +126,6 @@ public class AnalyzeNetworkTask extends AbstractTask implements TunableValidator
 
 			for(CyRow row : matched)
 				selectedNodes.add(network.getNode(row.get(CyIdentifiable.SUID, Long.class)));
-//			System.out.println(("analyze " + network.getSUID()));
 			analyze(network, selectedNodes);
 			processed = processed+increment;
 			taskMonitor.setProgress(processed);
@@ -135,13 +133,10 @@ public class AnalyzeNetworkTask extends AbstractTask implements TunableValidator
 	}
 
 	private void analyze(final CyNetwork network, final Set<CyNode> nodes) {
-//		System.out.println("A:" + (network == null ? "null" : network.getSUID()));
-//		System.out.println("B:" + ( nodes == null ? 0 : nodes.size()));
 
 		final NetworkInspection status = CyNetworkUtils.inspectNetwork(network);
 		final NetworkInterpretation interpr = interpretNetwork(status);
 
-//		System.out.println((network == null ? "null" : network.getSUID()) + " " + nodes == null ? 0 : nodes.size());
 		if(interpr == null && directed)
 			throw new NullPointerException("Analyze as direct graph is not applicable. Try to analzye as undirected graph");
 		if(interpr == null)

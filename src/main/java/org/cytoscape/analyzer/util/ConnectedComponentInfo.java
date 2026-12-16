@@ -65,7 +65,6 @@ public class ConnectedComponentInfo implements Comparable<ConnectedComponentInfo
 		parent = analyzer;
 		sharedNeighborsHist = new long[size];
 		sPathLengths = new long[size];
-		if (NetworkAnalyzer.verbose) 	System.out.println("Component of size " + aSize);
 	}
 	NetworkAnalyzer parent;
 boolean isPaired = false;
