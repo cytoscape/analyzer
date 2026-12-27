@@ -348,7 +348,7 @@ boolean isPaired = false;
 		CyRow row = parent.network.getRow(n);
 		int nodeID = nodeToInt(n);
 		// Compute node radiality
-		final double rad = (componentDiameter + 1.0 - aplMap.get(n).doubleValue()) / componentDiameter;
+		final double rad = UndirNetworkAnalyzer.computeRadiality(componentDiameter, aplMap.get(n).doubleValue());
 		row.set( "Radiality", rad);
 		
 		// normalize
@@ -423,9 +423,9 @@ boolean isPaired = false;
 		
 		// Heterogeneity calculation
 		if (aParams.sqConnectivityAccum != null)
-			aParams.sqConnectivityAccum.add(neighborCount * neighborCount);
+			aParams.sqConnectivityAccum.add((double) neighborCount * neighborCount);
 		else
-			aParams.sqConnectivityAccum = new SumCountPair(neighborCount * neighborCount);
+			aParams.sqConnectivityAccum = new SumCountPair((double) neighborCount * neighborCount);
 
 		// Number of unconnected nodes calculation
 		if (neighborCount == 0)

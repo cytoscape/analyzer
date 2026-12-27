@@ -463,7 +463,7 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 		if (neighborsAccum != null) {
 			stats.set("avNeighbors", neighborsAccum.getAverage());
 		}
-		stats.set("density", ( ((double)outNeighbors) / (nodeCount * (nodeCount - 1))));
+		stats.set("density", ( ((double)outNeighbors) / (nodeCount * (nodeCount - 1.0))));
 		stats.set("ncc", connectedComponentsCount);
 		stats.set("usn", numberOfIsolatedNodes);
 		stats.set("nsl", numberOfSelfLoops);
@@ -665,10 +665,13 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 	 * @param nodes Array with neighbor indices.
 	 * @param edgeOffsets Array with the indices of each node's first neighbor.
 	 * @return Average number of neighbors of the nodes in <code>nodes</code>;
-	 *         NaN if <code>nodes.length</code> is 0.
+	 *         <code>0</code> if <code>nodes</code> is empty.
 	 */
-	private double averageNeighbors(int[] nodes, int[] edgeOffsets)
+	static double averageNeighbors(int[] nodes, int[] edgeOffsets)
 	{
+		if (nodes.length == 0)
+			return 0.0;
+
 		int neighbors = 0;
 		for (int node : nodes)
 			neighbors += edgeOffsets[node + 1] - edgeOffsets[node];
@@ -885,7 +888,7 @@ public class DirNetworkAnalyzer extends NetworkAnalyzer {
 	 */
 	public static double computeNormFactor(int count) 
 	{
-		return (count > 2) ? (1.0 / ((count - 1) * (count - 2))) : 1.0;
+		return (count > 2) ? (1.0 / ((count - 1.0) * (count - 2.0))) : 1.0;
 	}
 
 	/**
