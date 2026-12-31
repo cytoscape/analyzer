@@ -307,9 +307,24 @@ public class UndirNetworkAnalyzer extends NetworkAnalyzer
 	 */
 	public static double computeNormFactor(int count) 
 	{
-		return (count > 2) ? (1.0 / ((count - 1) * (count - 2))) : 1.0;
+		return (count > 2) ? (1.0 / ((count - 1.0) * (count - 2.0))) : 1.0;
 	}
 
+
+	/**
+	 * Computes the radiality of a node.
+	 * 
+	 * @param diameter
+	 *            Diameter of the node's connected component.
+	 * @param apl
+	 *            Average shortest path length from the node to the other nodes in the component.
+	 * @return Radiality of the node; <code>0</code> for an isolated node, whose component has no
+	 *         diameter.
+	 */
+	public static double computeRadiality(int diameter, double apl)
+	{
+		return (diameter > 0) ? ((diameter + 1.0 - apl) / diameter) : 0.0;
+	}
 
 	/**
 	 * Computes the topological coefficient of the given node.
